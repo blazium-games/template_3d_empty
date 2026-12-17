@@ -1,32 +1,265 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_view.gd" id="1_view"]
+[ext_resource type="Script" path="res://scripts/pause_veil.gd" id="2_veil"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Floor_Prototype.gltf" id="4_tile"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Cube_Prototype_Small.gltf" id="5_cube"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_stand_A.gltf" id="6_target"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Pallet_Small_Decorated_A.gltf" id="7_pallet"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Barrel_A.gltf" id="8_barrel"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_A.gltf" id="9_box"]
+
+[sub_resource type="ProceduralSkyMaterial" id="R_skymat"]
+sky_top_color = Color(0.29, 0.38, 0.69, 1)
+sky_horizon_color = Color(0.74, 0.68, 0.88, 1)
+ground_bottom_color = Color(0.4, 0.34, 0.56, 1)
+ground_horizon_color = Color(0.74, 0.68, 0.88, 1)
+
+[sub_resource type="Sky" id="R_sky"]
+sky_material = SubResource("R_skymat")
 
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+background_mode = 2
+sky = SubResource("R_sky")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 0.7
+ssao_enabled = true
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.2
+glow_bloom = 0.0
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.74, 0.68, 0.88, 1)
+fog_density = 0.01
+fog_aerial_perspective = 0.4
+fog_sky_affect = 0.0
 
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
 [sub_resource type="BoxShape3D" id="R3"]
-size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="StyleBoxFlat" id="S_note"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.137, 0.11, 0.216, 0.9)
+border_width_left = 6
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="LabelSettings" id="L_head"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(0.85, 0.55, 0.97, 1)
+
+[sub_resource type="LabelSettings" id="L_body"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(0.92, 0.89, 0.97, 1)
+
+[sub_resource type="LabelSettings" id="L_muted"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(1, 1, 1, 0.85)
+outline_size = 6
+outline_color = Color(0.137, 0.11, 0.216, 0.8)
+
+[sub_resource type="LabelSettings" id="L_pause"]
+font = ExtResource("3_font")
+font_size = 64
+font_color = Color(1, 1, 1, 1)
+outline_size = 8
+outline_color = Color(0.137, 0.11, 0.216, 1)
 
 [node name="Follow" type="Node3D"]
+script = ExtResource("1_view")
+
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-48, 32, 0)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.5
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
+
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+transform = Transform3D(1, 0, 0, 0, 0.8908, 0.4543, 0, -0.4543, 0.8908, 0, 5.5, 9)
 current = true
+fov = 60.0
+
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
+
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
-[node name="StageMark" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
-mesh = SubResource("R4")
+
+[node name="Tiles" type="Node3D" parent="Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+
+[node name="Tile1" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
+[node name="Tile2" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
+[node name="Tile3" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Tile4" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+
+[node name="Tile5" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+
+[node name="Tile6" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="Tile7" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="Tile8" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Tile9" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Tile10" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="Tile11" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="Tile12" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Tile13" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Tile14" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Tile15" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Tile16" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="Tile17" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Tile18" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Tile19" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Tile20" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+
+[node name="Tile21" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+
+[node name="Tile22" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
+[node name="Tile23" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Tile24" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+
+[node name="Tile25" parent="Deck/Tiles" instance=ExtResource("4_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
+[node name="StageMark" parent="." instance=ExtResource("5_cube")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, -2)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Target" parent="Props" instance=ExtResource("6_target")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -2.8, 0, -2.6)
+
+[node name="Pallet" parent="Props" instance=ExtResource("7_pallet")]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 3, 0, -2.4)
+
+[node name="Barrel" parent="Props" instance=ExtResource("8_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.5, 0.8)
+
+[node name="BoxA" parent="Props" instance=ExtResource("9_box")]
+transform = Transform3D(1.311, 0, 0.9178, 0, 1.6, 0, -0.9178, 0, 1.311, 2.6, 0, 1.5)
+
+[node name="BoxB" parent="Props" instance=ExtResource("9_box")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -3.4, 0, 1)
+
+[node name="Note" type="CanvasLayer" parent="."]
+
+[node name="Card" type="PanelContainer" parent="Note"]
+offset_top = 32.0
+offset_right = 560.0
+offset_bottom = 136.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("S_note")
+
+[node name="Body" type="VBoxContainer" parent="Note/Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="Label" parent="Note/Card/Body"]
+layout_mode = 2
+text = "scenes/stage.tscn"
+label_settings = SubResource("L_head")
+
+[node name="Line" type="Label" parent="Note/Card/Body"]
+layout_mode = 2
+text = "A current camera, a sun, a sky, a floor and a few props. Build here."
+label_settings = SubResource("L_body")
+autowrap_mode = 3
+
+[node name="MadeWith" type="Label" parent="Note"]
+offset_left = 848.0
+offset_top = 668.0
+offset_right = 1248.0
+offset_bottom = 700.0
+text = "Made with Blazium"
+label_settings = SubResource("L_muted")
+horizontal_alignment = 2
+
+[node name="Veil" type="ColorRect" parent="Note"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0.75)
+script = ExtResource("2_veil")
+
+[node name="Words" type="Label" parent="Note/Veil"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Paused
+Esc to resume"
+label_settings = SubResource("L_pause")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Note"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 1)

@@ -6,8 +6,11 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 
 ## Files
 
-- scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
-- scenes/stage.tscn is the follow-on scene.
+- scenes/opener.tscn is the main scene: an empty Node3D root plus the Welcome card. Delete Welcome when you build.
+- scenes/welcome.tscn and scripts/welcome.gd draw the card, play the confirm and error tones, and fade out. They hold no rules.
+- scenes/stage.tscn is the follow-on example: current camera, sun, sky, KayKit floor and props. scripts/stage_view.gd sways the camera.
+- scripts/pause_veil.gd shows "Paused / Esc to resume" while the tree is paused.
+- assets/ holds the CC0 art, font, and sounds. assets/CREDITS.md lists them.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
 - scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
