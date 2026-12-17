@@ -1,0 +1,192 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/welcome.gd" id="1_card"]
+[ext_resource type="Script" path="res://scripts/pause_veil.gd" id="2_veil"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="3_font"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_style_5_001.ogg" id="4_ready"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_style_2_001.ogg" id="5_open"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/error_style_2_001.ogg" id="6_reject"]
+
+[sub_resource type="StyleBoxFlat" id="S_card"]
+content_margin_left = 40.0
+content_margin_top = 30.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+bg_color = Color(0.137, 0.11, 0.216, 0.96)
+border_width_top = 6
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 12
+
+[sub_resource type="LabelSettings" id="L_title"]
+font = ExtResource("3_font")
+font_size = 64
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="L_head"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(0.678, 0.255, 0.871, 1)
+
+[sub_resource type="LabelSettings" id="L_body"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(0.92, 0.89, 0.97, 1)
+
+[sub_resource type="LabelSettings" id="L_line"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="L_muted"]
+font = ExtResource("3_font")
+font_size = 32
+font_color = Color(0.62, 0.56, 0.74, 1)
+
+[sub_resource type="LabelSettings" id="L_pause"]
+font = ExtResource("3_font")
+font_size = 64
+font_color = Color(1, 1, 1, 1)
+outline_size = 8
+outline_color = Color(0.137, 0.11, 0.216, 1)
+
+[sub_resource type="StyleBoxEmpty" id="S_gap"]
+
+[node name="Welcome" type="CanvasLayer"]
+script = ExtResource("1_card")
+
+[node name="Card" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -205.0
+offset_right = 430.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("S_card")
+
+[node name="Body" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "Welcome to Empty 3D"
+label_settings = SubResource("L_title")
+
+[node name="Lead" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "This root is empty on purpose: no camera, no mesh, no light. It is yours to build on."
+label_settings = SubResource("L_body")
+autowrap_mode = 3
+
+[node name="GapA" type="HSeparator" parent="Card/Body"]
+layout_mode = 2
+theme_override_constants/separation = 18
+theme_override_styles/separator = SubResource("S_gap")
+
+[node name="NextHead" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "NEXT STEP"
+label_settings = SubResource("L_head")
+
+[node name="NextLine" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "Add a Camera3D to scenes/opener.tscn and tick Current."
+label_settings = SubResource("L_body")
+autowrap_mode = 3
+
+[node name="GapB" type="HSeparator" parent="Card/Body"]
+layout_mode = 2
+theme_override_constants/separation = 18
+theme_override_styles/separator = SubResource("S_gap")
+
+[node name="TryHead" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "OR PEEK AT THE EXAMPLE STAGE"
+label_settings = SubResource("L_head")
+
+[node name="LeapLine" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "[ ] Space   mark the root ready"
+label_settings = SubResource("L_line")
+
+[node name="StageLine" type="Label" parent="Card/Body"]
+layout_mode = 2
+text = "[ ] F / click   open scenes/stage.tscn"
+label_settings = SubResource("L_line")
+
+[node name="Notice" type="Label" parent="Card/Body"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+label_settings = SubResource("L_line")
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 668.0
+offset_right = 432.0
+offset_bottom = 700.0
+text = "Esc pauses"
+label_settings = SubResource("L_muted")
+
+[node name="MadeWith" type="Label" parent="."]
+offset_left = 848.0
+offset_top = 668.0
+offset_right = 1248.0
+offset_bottom = 700.0
+text = "Made with Blazium"
+label_settings = SubResource("L_muted")
+horizontal_alignment = 2
+
+[node name="Veil" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0.75)
+script = ExtResource("2_veil")
+
+[node name="Words" type="Label" parent="Veil"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Paused
+Esc to resume"
+label_settings = SubResource("L_pause")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0)
+
+[node name="ReadySound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ready")
+volume_db = -12.0
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_open")
+volume_db = -12.0
+
+[node name="RejectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_reject")
+volume_db = -14.0
