@@ -12,7 +12,7 @@ Follow-on scene: `scenes/stage.tscn`.
 
 ## What you get
 
-- `scenes/opener.tscn`, an empty Node3D root with no camera. On purpose, it prints "No current camera" until you add one. Its only child is `Welcome` (`scenes/welcome.tscn`), a card that explains the next step. Delete that node when you start building.
+- `scenes/opener.tscn`, an empty Node3D root with no camera. Its only child is `Welcome` (`scenes/welcome.tscn`), a card that explains the next step. Delete that node when you start building.
 - `scenes/stage.tscn`, an example follow-on scene: a current camera with a slow sway, a sun with shadows, a procedural sky with fog, a KayKit prototype floor, and a few props.
 - One gate between them: the stage opens only after the root is marked ready and the light energy is between 0 and 4. A locked gate says why on the card and plays a short error tone.
 - Pause on Escape (with a "Paused" veil), a volume clamp, launch events, crash reporting, and Autowork tests, already wired.

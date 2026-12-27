@@ -12,8 +12,6 @@ func _ready() -> void:
 	if not rules.light_ready(rules.lamp_energy):
 		push_error("Empty 3D light is outside 0 to 4.")
 	var has_view: bool = rules.view_ready(get_viewport().get_camera_3d() != null)
-	if not has_view:
-		push_error("Empty 3D has no current camera.")
 	if welcome:
 		welcome.show_camera(has_view)
 
